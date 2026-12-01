@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f172a">
+<title>Danielson Usinage - Méthodes</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238B1518'/%3E%3Cstop offset='100%25' stop-color='%23E32227'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='18' fill='url(%23g)'/%3E%3Ctext x='50' y='52' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='white' text-anchor='middle'%3Edanielson%3C/text%3E%3Ctext x='64' y='73' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='16' fill='white' text-anchor='middle'%3EUsinage%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%238B1518'/%3E%3Cstop offset='100%25' stop-color='%23E32227'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='18' fill='url(%23g)'/%3E%3Ctext x='50' y='52' font-family='Arial Black,sans-serif' font-weight='900' font-size='19' fill='white' text-anchor='middle'%3Edanielson%3C/text%3E%3Ctext x='64' y='73' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='16' fill='white' text-anchor='middle'%3EUsinage%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.json">
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --input-bg: #0b1120; --border: #334155;
+    --primary: #e32227; --accent: #38bdf8; --success: #10b981; --warn: #f59e0b;
+    --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 76px; -webkit-tap-highlight-color: transparent; }
+  header { background: #162033; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+  .logo { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; }
+  .h-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+  .h-sub { font-size: 11px; color: var(--muted); }
+  .tab-content { display: none; padding: 12px; max-width: 600px; margin: 0 auto; }
+  .tab-content.active { display: block; animation: fadeIn 0.15s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .field { margin-bottom: 8px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+  input, select { width: 100%; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 15px; font-weight: 700; outline: none; }
+  input:focus, select:focus { border-color: var(--accent); }
+  .res-box { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 10px; padding: 10px; margin-top: 6px; display: flex; justify-content: space-around; text-align: center; }
+  .res-item span { display: block; font-size: 11px; color: var(--muted); }
+  .res-item strong { font-size: 18px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .alert-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); color: #6ee7b7; padding: 10px; border-radius: 8px; text-align: center; font-weight: 800; margin-top: 8px; }
+  .alert-ko { background: rgba(227, 34, 39, 0.2); border: 1px solid var(--primary); color: #fca5a5; padding: 10px; border-radius: 8px; text-align: center; font-weight: 800; margin-top: 8px; }
+  .pill-group { display: flex; gap: 6px; margin-bottom: 10px; }
+  .pill { flex: 1; background: var(--input-bg); border: 1px solid var(--border); color: var(--muted); padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: white; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  th { text-align: left; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  td { padding: 7px 4px; border-bottom: 1px solid rgba(51,65,85,0.5); font-weight: 600; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #162033; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); height: 64px; z-index: 50; }
+  .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; gap: 3px; cursor: pointer; }
+  .nav-btn.active { color: var(--primary); }
+  .nav-icon { font-size: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 100 100" xmlns="http://w3.org">
+    <defs><linearGradient id="duG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8B1518"/><stop offset="100%" stop-color="#E32227"/></linearGradient></defs>
+    <rect width="100" height="100" rx="18" fill="url(#duG)"/>
+    <text x="50" y="52" font-family="Arial Black,sans-serif" font-weight="900" font-size="18.5" fill="#fff" text-anchor="middle">danielson</text>
+    <text x="64" y="73" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="15.5" fill="#fff" text-anchor="middle">Usinage</text>
+  </svg>
+  <div>
+    <div class="h-title">Outils Méthodes Atelier</div>
+    <div class="h-sub">Danielson Engineering Usinage • v1.0</div>
+  </div>
+</header>
+
+<!-- ONGLET 1 : COUPE & MACHINES -->
+<div id="tab-coupe" class="tab-content active">
+  <div class="card">
+    <div class="card-title">Conditions de Coupe</div>
+    <div class="pill-group">
+      <div class="pill active" id="mode-dir" onclick="setCoupeMode('dir')">Direct (Vc/fz → N/Vf)</div>
+      <div class="pill" id="mode-rev" onclick="setCoupeMode('rev')">Inversé (N/Vf → Vc/fz)</div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Diamètre Ø (mm)</label><input type="number" id="c-d" value="20" oninput="calcCoupe()"></div>
+      <div class="field"><label>Nombre de dents (Z)</label><input type="number" id="c-z" value="4" oninput="calcCoupe()"></div>
+    </div>
+    <div id="coupe-inputs-dir" class="grid-2">
+      <div class="field"><label>Vc (m/min)</label><input type="number" id="c-vc" value="180" oninput="calcCoupe()"></div>
+      <div class="field"><label>fz (mm/dent)</label><input type="number" id="c-fz" value="0.08" step="0.01" oninput="calcCoupe()"></div>
+    </div>
+    <div id="coupe-inputs-rev" class="grid-2" style="display:none;">
+      <div class="field"><label>Rotation N (tr/min)</label><input type="number" id="c-n" value="3000" oninput="calcCoupe()"></div>
+      <div class="field"><label>Avance Vf (mm/min)</label><input type="number" id="c-vf" value="960" oninput="calcCoupe()"></div>
+    </div>
+    <div class="res-box">
+      <div class="res-item"><span id="res-c1-lbl">Rotation (N)</span><strong id="res-c1">2865 tr/min</strong></div>
+      <div class="res-item"><span id="res-c2-lbl">Avance (Vf)</span><strong id="res-c2">917 mm/min</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Passe-Partout Atelier (Alu / Acier)</div>
+    <div class="grid-3">
+      <div class="field"><label>Matière</label><select id="pp-mat" onchange="calcPP()"><option value="alu">Aluminium</option><option value="acier">Acier</option></select></div>
+      <div class="field"><label>Outil</label><select id="pp-outil" onchange="calcPP()">
+        <option value="tourteau">Tourteau plaq.</option><option value="fr_c">FR Courte</option><option value="fr_l">FR Longue</option>
+        <option value="foret">Foret</option><option value="alesoir">Alésoir</option><option value="barre">Barre alésage</option>
+      </select></div>
+      <div class="field"><label>Ø / Z</label><div style="display:flex;gap:4px;"><input type="number" id="pp-d" value="50" oninput="calcPP()"><input type="number" id="pp-z" value="5" oninput="calcPP()"></div></div>
+    </div>
+    <div class="res-box">
+      <div class="res-item"><span>Vc / fz base</span><strong id="pp-base" style="font-size:14px;">350 / 0.10</strong></div>
+      <div class="res-item"><span>N (tr/min)</span><strong id="pp-n">2228</strong></div>
+      <div class="res-item"><span>Vf (mm/min)</span><strong id="pp-vf">1114</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tempo 1 Tour (G04) & Passage Fraise 3T</div>
+    <div class="grid-2">
+      <div class="field"><label>Rotation N (tr/min)</label><input type="number" id="tmp-n" value="650" oninput="calcTempo()"></div>
+      <div class="res-box" style="margin:0;"><div class="res-item"><span>Tempo 1 tour</span><strong id="tmp-res">0.092 s</strong></div></div>
+    </div>
+    <hr style="border-color:var(--border); margin:10px 0;">
+    <div class="grid-2">
+      <div class="field"><label>Ø Ext Gorge (D)</label><input type="number" id="h-dext" value="39" oninput="calcHorn()"></div>
+      <div class="field"><label>Ø Int Passage (d)</label><input type="number" id="h-dint" value="30" oninput="calcHorn()"></div>
+      <div class="field"><label>Ø Plaquette (Dp)</label><input type="number" id="h-dp" value="25" oninput="calcHorn()"></div>
+      <div class="field"><label>Ø Corps Outil (Dc)</label><input type="number" id="h-dc" value="18" oninput="calcHorn()"></div>
+    </div>
+    <div id="horn-res" class="alert-ok">PASSAGE OK (Marge : +1.00 mm)</div>
+  </div>
+</div>
+<!-- ONGLET 2 : TOLÉRANCES & DILATATION -->
+<div id="tab-tol" class="tab-content">
+  <div class="card">
+    <div class="card-title">Tolerator ISO (Alésage / Arbre)</div>
+    <div class="grid-3">
+      <div class="field"><label>Nominal (mm)</label><input type="number" id="iso-nom" value="28" oninput="calcISO()"></div>
+      <div class="field"><label>Position (Lettre)</label><select id="iso-let" onchange="calcISO()"></select></div>
+      <div class="field"><label>Qualité (IT)</label><select id="iso-it" onchange="calcISO()"></select></div>
+    </div>
+    <div class="res-box">
+      <div class="res-item"><span>Écart Max / Min</span><strong id="iso-ecarts" style="font-size:14px;">+0.021 / 0.000</strong></div>
+      <div class="res-item"><span>Cote Moyenne</span><strong id="iso-moy">28.0105</strong></div>
+    </div>
+    <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:6px;" id="iso-minmax">Mini : 28.000 mm • Maxi : 28.021 mm</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Cote Moyenne Rapide</div>
+    <div class="grid-3">
+      <div class="field"><label>Nominal</label><input type="number" id="cm-nom" value="28" oninput="calcCM()"></div>
+      <div class="field"><label>Tol. Sup (+)</label><input type="number" id="cm-max" value="-0.017" step="0.001" oninput="calcCM()"></div>
+      <div class="field"><label>Tol. Inf (-)</label><input type="number" id="cm-min" value="-0.058" step="0.001" oninput="calcCM()"></div>
+    </div>
+    <div class="res-box">
+      <div class="res-item"><span>Cote Moyenne</span><strong id="cm-res">27.9625 mm</strong></div>
+      <div class="res-item"><span>Intervalle (IT)</span><strong id="cm-it" style="font-size:15px;">0.041 mm</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Dilatation Thermique (Ref. 20°C)</div>
+    <div class="grid-3">
+      <div class="field"><label>Matière</label><select id="dil-mat" onchange="calcDil()">
+        <option value="23">Alu (23)</option><option value="11.5">Acier (11.5)</option><option value="16">Inox (16)</option>
+        <option value="8.6">Titane (8.6)</option><option value="17.5">Bronze (17.5)</option><option value="18.5">Laiton (18.5)</option>
+      </select></div>
+      <div class="field"><label>Temp. (°C)</label><input type="number" id="dil-t" value="28" oninput="calcDil()"></div>
+      <div class="field"><label>Longueur (mm)</label><input type="number" id="dil-l" value="450" oninput="calcDil()"></div>
+    </div>
+    <div class="res-box">
+      <div class="res-item"><span>Variation (ΔL)</span><strong id="dil-delta">+0.083 mm</strong></div>
+      <div class="res-item"><span>Cote à 20°C</span><strong id="dil-20">449.917 mm</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ONGLET 3 : GÉOMÉTRIE & CONVERSIONS -->
+<div id="tab-geo" class="tab-content">
+  <div class="card">
+    <div class="card-title">Triangle Rectangle (Saisir 2 valeurs) <button onclick="resetTrigo()" style="background:var(--border);border:none;color:white;padding:3px 8px;border-radius:6px;font-size:11px;">Effacer</button></div>
+    <div class="grid-3">
+      <div class="field"><label>Côté A (Opp.)</label><input type="number" id="tr-a" placeholder="mm" oninput="calcTrigo('a')"></div>
+      <div class="field"><label>Côté B (Adj.)</label><input type="number" id="tr-b" placeholder="mm" oninput="calcTrigo('b')"></div>
+      <div class="field"><label>Hypoténuse C</label><input type="number" id="tr-c" placeholder="mm" oninput="calcTrigo('c')"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Angle α (face à A)</label><input type="number" id="tr-al" placeholder="degrés" oninput="calcTrigo('al')"></div>
+      <div class="field"><label>Angle β (face à B)</label><input type="number" id="tr-be" placeholder="degrés" oninput="calcTrigo('be')"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Correction CN (Interpolation 2 Essais)</div>
+    <div class="grid-2">
+      <div class="field"><label>Delta 1 (Origine)</label><input type="number" id="in-d1" value="0" step="0.01" oninput="calcInterp()"></div>
+      <div class="field"><label>Mesure 1 obtenue</label><input type="number" id="in-r1" value="2.565" step="0.001" oninput="calcInterp()"></div>
+      <div class="field"><label>Delta 2 (Essai)</label><input type="number" id="in-d2" value="0.1" step="0.01" oninput="calcInterp()"></div>
+      <div class="field"><label>Mesure 2 obtenue</label><input type="number" id="in-r2" value="0.544" step="0.001" oninput="calcInterp()"></div>
+    </div>
+    <div class="grid-2" style="align-items:center;">
+      <div class="field"><label>Cote Cible Voulue</label><input type="number" id="in-cible" value="1.1" step="0.001" oninput="calcInterp()"></div>
+      <div class="res-box" style="margin:0;"><div class="res-item"><span>Delta à entrer</span><strong id="in-res">0.0725</strong></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Convertisseur mm ↔ Pouces & Filets</div>
+    <div class="grid-2">
+      <div class="field"><label>Millimètres (mm)</label><input type="number" id="cv-mm" value="25.4" oninput="convDim('mm')"></div>
+      <div class="field"><label>Pouces (inch)</label><input type="number" id="cv-in" value="1" oninput="convDim('in')"></div>
+      <div class="field"><label>Filets / pouce (TPI)</label><input type="number" id="cv-tpi" value="28" oninput="convPas('tpi')"></div>
+      <div class="field"><label>Pas métrique (mm)</label><input type="number" id="cv-pas" value="0.907" oninput="convPas('pas')"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ONGLET 4 : MATIÈRE & MÉCANIQUE -->
+<div id="tab-mat" class="tab-content">
+  <div class="card">
+    <div class="card-title">Poids Matière (kg)</div>
+    <div class="grid-2">
+      <div class="field"><label>Forme</label><select id="m-forme" onchange="toggleForme()">
+        <option value="bloc">Bloc (L × l × H)</option><option value="cyl">Rond Plein (Ø × L)</option><option value="tube">Tube / Alésage</option>
+      </select></div>
+      <div class="field"><label>Matière (Densité)</label><select id="m-dens" onchange="calcMasse()">
+        <option value="2.7">Aluminium (2.70)</option><option value="7.85">Acier (7.85)</option><option value="7.95">Inox 304/316 (7.95)</option>
+        <option value="4.5">Titane (4.50)</option><option value="8.8">Bronze (8.80)</option><option value="8.5">Laiton (8.50)</option><option value="7.2">Fonte (7.20)</option>
+      </select></div>
+    </div>
+    <div id="m-inputs" class="grid-3">
+      <div class="field"><label id="m-l1">Longueur (mm)</label><input type="number" id="m-v1" value="200" oninput="calcMasse()"></div>
+      <div class="field"><label id="m-l2">Largeur (mm)</label><input type="number" id="m-v2" value="100" oninput="calcMasse()"></div>
+      <div class="field"><label id="m-l3">Hauteur (mm)</label><input type="number" id="m-v3" value="50" oninput="calcMasse()"></div>
+    </div>
+    <div class="res-box"><div class="res-item"><span>Masse estimée</span><strong id="m-res">2.70 kg</strong></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Couple & Bras de Levier</div>
+    <div class="grid-2">
+      <div class="field"><label>Bras de levier (mm)</label><input type="number" id="cp-l" value="300" oninput="calcCouple()"></div>
+      <div class="field"><label>Masse suspendue (kg)</label><input type="number" id="cp-m" value="10" oninput="calcCouple()"></div>
+    </div>
+    <div class="res-box"><div class="res-item"><span>Couple appliqué</span><strong id="cp-res">29.43 N·m</strong></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Perçage Taraudage ISO</div>
+    <table>
+      <thead><tr><th>Filetage</th><th>Pas</th><th>Ø Perçage</th><th>Filetage</th><th>Pas</th><th>Ø Perçage</th></tr></thead>
+      <tbody>
+        <tr><td>M3</td><td>0.50</td><td style="color:var(--accent)">2.5 mm</td><td>M10</td><td>1.50</td><td style="color:var(--accent)">8.5 mm</td></tr>
+        <tr><td>M4</td><td>0.70</td><td style="color:var(--accent)">3.3 mm</td><td>M12</td><td>1.75</td><td style="color:var(--accent)">10.2 mm</td></tr>
+        <tr><td>M5</td><td>0.80</td><td style="color:var(--accent)">4.2 mm</td><td>M16</td><td>2.00</td><td style="color:var(--accent)">14.0 mm</td></tr>
+        <tr><td>M6</td><td>1.00</td><td style="color:var(--accent)">5.0 mm</td><td>M20</td><td>2.50</td><td style="color:var(--accent)">17.5 mm</td></tr>
+        <tr><td>M8</td><td>1.25</td><td style="color:var(--accent)">6.8 mm</td><td>M24</td><td>3.00</td><td style="color:var(--accent)">21.0 mm</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<nav>
+  <button class="nav-btn active" onclick="switchTab('coupe', this)"><span class="nav-icon">⚙️</span>Coupe</button>
+  <button class="nav-btn" onclick="switchTab('tol', this)"><span class="nav-icon">📏</span>Tolérances</button>
+  <button class="nav-btn" onclick="switchTab('geo', this)"><span class="nav-icon">📐</span>Géo/Conv</button>
+  <button class="nav-btn" onclick="switchTab('mat', this)"><span class="nav-icon">⚖️</span>Matière</button>
+</nav>
+<script>
+  var coupeMode = "dir";
+
+  function switchTab(id, btn) {
+    var tabs = document.querySelectorAll(".tab-content");
+    for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+    var btns = document.querySelectorAll(".nav-btn");
+    for (var j = 0; j < btns.length; j++) { btns[j].classList.remove("active"); }
+    document.getElementById("tab-" + id).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function setCoupeMode(mode) {
+    coupeMode = mode;
+    document.getElementById("mode-dir").classList.toggle("active", mode === "dir");
+    document.getElementById("mode-rev").classList.toggle("active", mode === "rev");
+    document.getElementById("coupe-inputs-dir").style.display = (mode === "dir") ? "grid" : "none";
+    document.getElementById("coupe-inputs-rev").style.display = (mode === "rev") ? "grid" : "none";
+    calcCoupe();
+  }
+
+  function calcCoupe() {
+    var d = parseFloat(document.getElementById("c-d").value) || 0;
+    var z = parseFloat(document.getElementById("c-z").value) || 1;
+    if (d <= 0) return;
+    if (coupeMode === "dir") {
+      var vc = parseFloat(document.getElementById("c-vc").value) || 0;
+      var fz = parseFloat(document.getElementById("c-fz").value) || 0;
+      var n = (vc * 1000) / (Math.PI * d);
+      var vf = n * z * fz;
+      document.getElementById("res-c1-lbl").innerText = "Rotation (N)";
+      document.getElementById("res-c2-lbl").innerText = "Avance (Vf)";
+      document.getElementById("res-c1").innerText = Math.round(n) + " tr/min";
+      document.getElementById("res-c2").innerText = Math.round(vf) + " mm/min";
+    } else {
+      var nRev = parseFloat(document.getElementById("c-n").value) || 0;
+      var vfRev = parseFloat(document.getElementById("c-vf").value) || 0;
+      var vcRes = (Math.PI * d * nRev) / 1000;
+      var fzRes = (nRev > 0 && z > 0) ? (vfRev / (nRev * z)) : 0;
+      document.getElementById("res-c1-lbl").innerText = "Vitesse coupe (Vc)";
+      document.getElementById("res-c2-lbl").innerText = "Avance/dent (fz)";
+      document.getElementById("res-c1").innerText = vcRes.toFixed(1) + " m/min";
+      document.getElementById("res-c2").innerText = fzRes.toFixed(3) + " mm";
+    }
+  }
+
+  function calcPP() {
+    var mat = document.getElementById("pp-mat").value;
+    var outil = document.getElementById("pp-outil").value;
+    var d = parseFloat(document.getElementById("pp-d").value) || 1;
+    var z = parseFloat(document.getElementById("pp-z").value) || 1;
+    var table = {
+      alu: { tourteau: {vc:350, fz:0.10}, fr_c: {vc:250, fz:0.08}, fr_l: {vc:200, fz:0.06}, foret: {vc:120, fz:0.10}, alesoir: {vc:25, fz:0.08}, barre: {vc:250, fz:0.08} },
+      acier: { tourteau: {vc:180, fz:0.12}, fr_c: {vc:120, fz:0.06}, fr_l: {vc:90, fz:0.04}, foret: {vc:65, fz:0.08}, alesoir: {vc:12, fz:0.06}, barre: {vc:140, fz:0.08} }
+    };
+    var param = table[mat][outil];
+    var n = (param.vc * 1000) / (Math.PI * d);
+    var vf = n * z * param.fz;
+    document.getElementById("pp-base").innerText = param.vc + " / " + param.fz.toFixed(2);
+    document.getElementById("pp-n").innerText = Math.round(n);
+    document.getElementById("pp-vf").innerText = Math.round(vf);
+  }
+
+  function calcTempo() {
+    var n = parseFloat(document.getElementById("tmp-n").value) || 0;
+    var t = (n > 0) ? (60 / n) : 0;
+    document.getElementById("tmp-res").innerText = t.toFixed(3) + " s";
+  }
+
+  function calcHorn() {
+    var dext = parseFloat(document.getElementById("h-dext").value) || 0;
+    var dint = parseFloat(document.getElementById("h-dint").value) || 0;
+    var dp = parseFloat(document.getElementById("h-dp").value) || 0;
+    var dc = parseFloat(document.getElementById("h-dc").value) || 0;
+    var prof = (dext - dint) / 2;
+    var saillie = (dp - dc) / 2;
+    var marge = saillie - prof;
+    var el = document.getElementById("horn-res");
+    if (dint <= dp) {
+      el.className = "alert-ko";
+      el.innerText = "COLLISION : Plaquette Ø" + dp + " > Alésage Ø" + dint;
+    } else if (marge < 0) {
+      el.className = "alert-ko";
+      el.innerText = "COLLISION CORPS (Manque " + Math.abs(marge).toFixed(2) + " mm)";
+    } else {
+      el.className = "alert-ok";
+      el.innerText = "PASSAGE OK (Marge corps : +" + marge.toFixed(2) + " mm)";
+    }
+  }
+
+  function calcCM() {
+    var nom = parseFloat(document.getElementById("cm-nom").value) || 0;
+    var sup = parseFloat(document.getElementById("cm-max").value) || 0;
+    var inf = parseFloat(document.getElementById("cm-min").value) || 0;
+    var moy = nom + (sup + inf) / 2;
+    var it = Math.abs(sup - inf);
+    document.getElementById("cm-res").innerText = moy.toFixed(4) + " mm";
+    document.getElementById("cm-it").innerText = it.toFixed(3) + " mm";
+  }
+
+  function calcDil() {
+    var alpha = parseFloat(document.getElementById("dil-mat").value) || 0;
+    var t = parseFloat(document.getElementById("dil-t").value) || 20;
+    var l = parseFloat(document.getElementById("dil-l").value) || 0;
+    var delta = l * (alpha * 0.000001) * (t - 20);
+    var cote20 = l - delta;
+    var sign = delta >= 0 ? "+" : "";
+    document.getElementById("dil-delta").innerText = sign + delta.toFixed(3) + " mm";
+    document.getElementById("dil-20").innerText = cote20.toFixed(3) + " mm";
+  }
+  var lastTrigo = new Array();
+  function resetTrigo() {
+    lastTrigo = new Array();
+    var ids = new Array("tr-a", "tr-b", "tr-c", "tr-al", "tr-be");
+    for (var i = 0; i < ids.length; i++) { document.getElementById(ids[i]).value = ""; }
+  }
+
+  function calcTrigo(changed) {
+    var val = document.getElementById("tr-" + changed).value;
+    if (val === "") {
+      lastTrigo = lastTrigo.filter(function(x) { return x !== changed; });
+      return;
+    }
+    lastTrigo = lastTrigo.filter(function(x) { return x !== changed; });
+    lastTrigo.push(changed);
+    if (lastTrigo.length > 2) {
+      var old = lastTrigo.shift();
+      document.getElementById("tr-" + old).value = "";
+    }
+    if (lastTrigo.length < 2) return;
+
+    var a = parseFloat(document.getElementById("tr-a").value);
+    var b = parseFloat(document.getElementById("tr-b").value);
+    var c = parseFloat(document.getElementById("tr-c").value);
+    var al = parseFloat(document.getElementById("tr-al").value);
+    var be = parseFloat(document.getElementById("tr-be").value);
+    var has = function(k) { return lastTrigo.indexOf(k) !== -1; };
+
+    if (has("a") && has("b") && a > 0 && b > 0) {
+      c = Math.sqrt(a*a + b*b); al = Math.atan(a/b) * 180 / Math.PI; be = 90 - al;
+    } else if (has("a") && has("c") && c > a && a > 0) {
+      b = Math.sqrt(c*c - a*a); al = Math.asin(a/c) * 180 / Math.PI; be = 90 - al;
+    } else if (has("b") && has("c") && c > b && b > 0) {
+      a = Math.sqrt(c*c - b*b); be = Math.asin(b/c) * 180 / Math.PI; al = 90 - be;
+    } else if (has("a") && has("al") && al > 0 && al < 90) {
+      be = 90 - al; b = a / Math.tan(al * Math.PI / 180); c = a / Math.sin(al * Math.PI / 180);
+    } else if (has("a") && has("be") && be > 0 && be < 90) {
+      al = 90 - be; b = a * Math.tan(be * Math.PI / 180); c = a / Math.cos(be * Math.PI / 180);
+    } else if (has("b") && has("al") && al > 0 && al < 90) {
+      be = 90 - al; a = b * Math.tan(al * Math.PI / 180); c = b / Math.cos(al * Math.PI / 180);
+    } else if (has("b") && has("be") && be > 0 && be < 90) {
+      al = 90 - be; a = b / Math.tan(be * Math.PI / 180); c = b / Math.sin(be * Math.PI / 180);
+    } else if (has("c") && has("al") && al > 0 && al < 90) {
+      be = 90 - al; a = c * Math.sin(al * Math.PI / 180); b = c * Math.cos(al * Math.PI / 180);
+    } else if (has("c") && has("be") && be > 0 && be < 90) {
+      al = 90 - be; a = c * Math.cos(be * Math.PI / 180); b = c * Math.sin(be * Math.PI / 180);
+    } else { return; }
+
+    if (!has("a")) document.getElementById("tr-a").value = a.toFixed(3);
+    if (!has("b")) document.getElementById("tr-b").value = b.toFixed(3);
+    if (!has("c")) document.getElementById("tr-c").value = c.toFixed(3);
+    if (!has("al")) document.getElementById("tr-al").value = al.toFixed(2);
+    if (!has("be")) document.getElementById("tr-be").value = be.toFixed(2);
+  }
+
+  function calcInterp() {
+    var d1 = parseFloat(document.getElementById("in-d1").value) || 0;
+    var r1 = parseFloat(document.getElementById("in-r1").value) || 0;
+    var d2 = parseFloat(document.getElementById("in-d2").value) || 0;
+    var r2 = parseFloat(document.getElementById("in-r2").value) || 0;
+    var cib = parseFloat(document.getElementById("in-cible").value) || 0;
+    if (r2 === r1) { document.getElementById("in-res").innerText = "Erreur"; return; }
+    var res = d1 + (cib - r1) * ((d2 - d1) / (r2 - r1));
+    document.getElementById("in-res").innerText = res.toFixed(4);
+  }
+
+  function convDim(src) {
+    if (src === "mm") {
+      var mm = parseFloat(document.getElementById("cv-mm").value) || 0;
+      document.getElementById("cv-in").value = (mm / 25.4).toFixed(4);
+    } else {
+      var inc = parseFloat(document.getElementById("cv-in").value) || 0;
+      document.getElementById("cv-mm").value = (inc * 25.4).toFixed(3);
+    }
+  }
+
+  function convPas(src) {
+    if (src === "tpi") {
+      var tpi = parseFloat(document.getElementById("cv-tpi").value) || 0;
+      document.getElementById("cv-pas").value = (tpi > 0) ? (25.4 / tpi).toFixed(3) : "";
+    } else {
+      var pas = parseFloat(document.getElementById("cv-pas").value) || 0;
+      document.getElementById("cv-tpi").value = (pas > 0) ? (25.4 / pas).toFixed(2) : "";
+    }
+  }
+
+  function toggleForme() {
+    var f = document.getElementById("m-forme").value;
+    var box3 = document.getElementById("m-v3").parentElement;
+    if (f === "bloc") {
+      document.getElementById("m-l1").innerText = "Longueur (mm)";
+      document.getElementById("m-l2").innerText = "Largeur (mm)";
+      document.getElementById("m-l3").innerText = "Hauteur (mm)";
+      box3.style.display = "block";
+    } else if (f === "cyl") {
+      document.getElementById("m-l1").innerText = "Diamètre Ø (mm)";
+      document.getElementById("m-l2").innerText = "Longueur (mm)";
+      box3.style.display = "none";
+    } else {
+      document.getElementById("m-l1").innerText = "Ø Extérieur (mm)";
+      document.getElementById("m-l2").innerText = "Ø Intérieur (mm)";
+      document.getElementById("m-l3").innerText = "Longueur (mm)";
+      box3.style.display = "block";
+    }
+    calcMasse();
+  }
+
+  function calcMasse() {
+    var f = document.getElementById("m-forme").value;
+    var dens = parseFloat(document.getElementById("m-dens").value) || 0;
+    var v1 = parseFloat(document.getElementById("m-v1").value) || 0;
+    var v2 = parseFloat(document.getElementById("m-v2").value) || 0;
+    var v3 = parseFloat(document.getElementById("m-v3").value) || 0;
+    var volCm3 = 0;
+    if (f === "bloc") { volCm3 = (v1 * v2 * v3) / 1000; }
+    else if (f === "cyl") { volCm3 = (Math.PI * Math.pow(v1 / 2, 2) * v2) / 1000; }
+    else { volCm3 = (Math.PI * (Math.pow(v1 / 2, 2) - Math.pow(v2 / 2, 2)) * v3) / 1000; }
+    var kg = (volCm3 * dens) / 1000;
+    document.getElementById("m-res").innerText = Math.max(0, kg).toFixed(2) + " kg";
+  }
+
+  function calcCouple() {
+    var l = parseFloat(document.getElementById("cp-l").value) || 0;
+    var m = parseFloat(document.getElementById("cp-m").value) || 0;
+    var nm = m * 9.81 * (l / 1000);
+    document.getElementById("cp-res").innerText = nm.toFixed(2) + " N·m";
+  }
+  var ISO_PALIERS = new Array(3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500);
+  var ISO_IT = {
+    5:  new Array(4, 5, 6, 8, 9, 11, 13, 15, 18, 20, 23, 25, 27),
+    6:  new Array(6, 8, 9, 11, 13, 16, 19, 22, 25, 29, 32, 36, 40),
+    7:  new Array(10, 12, 15, 18, 21, 25, 30, 35, 40, 46, 52, 57, 63),
+    8:  new Array(14, 18, 22, 27, 33, 39, 46, 54, 63, 72, 81, 89, 97),
+    9:  new Array(25, 30, 36, 43, 52, 62, 74, 87, 100, 115, 130, 140, 155),
+    10: new Array(40, 48, 58, 70, 84, 100, 120, 140, 160, 185, 210, 230, 250),
+    11: new Array(60, 75, 90, 110, 130, 160, 190, 220, 250, 290, 320, 360, 400),
+    12: new Array(100, 120, 150, 180, 210, 250, 300, 350, 400, 460, 520, 570, 630)
+  };
+  var ISO_ECARTS_ARBRE = {
+    d: new Array(-20, -30, -40, -50, -65, -80, -100, -120, -145, -170, -190, -210, -230),
+    e: new Array(-14, -20, -25, -32, -40, -50, -60, -72, -85, -100, -110, -125, -135),
+    f: new Array(-6, -10, -13, -16, -20, -25, -30, -36, -43, -50, -56, -62, -68),
+    g: new Array(-2, -4, -5, -6, -7, -9, -10, -12, -14, -15, -17, -18, -20),
+    h: new Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+    k: new Array(0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5),
+    m: new Array(2, 4, 6, 7, 8, 9, 11, 13, 15, 17, 20, 21, 23),
+    n: new Array(4, 8, 10, 12, 15, 17, 20, 23, 27, 31, 34, 37, 40),
+    p: new Array(6, 12, 15, 18, 22, 26, 32, 37, 43, 50, 56, 62, 68)
+  };
+
+  function initISO() {
+    var selLet = document.getElementById("iso-let");
+    var lettres = new Array("H", "G", "F", "E", "D", "JS", "K", "M", "N", "P", "h", "g", "f", "e", "d", "js", "k", "m", "n", "p");
+    for (var i = 0; i < lettres.length; i++) {
+      var opt = document.createElement("option");
+      opt.value = lettres[i];
+      opt.innerText = lettres[i] + (lettres[i] === lettres[i].toUpperCase() ? " (Alésage)" : " (Arbre)");
+      selLet.appendChild(opt);
+    }
+    var selIT = document.getElementById("iso-it");
+    var quals = new Array(5, 6, 7, 8, 9, 10, 11, 12);
+    for (var j = 0; j < quals.length; j++) {
+      var o = document.createElement("option");
+      o.value = quals[j];
+      o.innerText = "IT " + quals[j];
+      if (quals[j] === 7) o.selected = true;
+      selIT.appendChild(o);
+    }
+  }
+
+  function calcISO() {
+    var nom = parseFloat(document.getElementById("iso-nom").value) || 0;
+    var letVal = document.getElementById("iso-let").value;
+    var itVal = parseInt(document.getElementById("iso-it").value, 10);
+    if (nom <= 0 || nom > 500) {
+      document.getElementById("iso-ecarts").innerText = "Hors plage (0-500)";
+      return;
+    }
+    var idx = 0;
+    while (idx < ISO_PALIERS.length - 1 && nom > ISO_PALIERS[idx]) { idx++; }
+    var itMicrons = ISO_IT[itVal][idx];
+    var isAlesage = (letVal === letVal.toUpperCase());
+    var letLow = letVal.toLowerCase();
+    var es = 0, ei = 0;
+
+    if (letLow === "js") {
+      es = (itMicrons / 2) / 1000;
+      ei = -(itMicrons / 2) / 1000;
+    } else if (!isAlesage) {
+      var base = ISO_ECARTS_ARBRE[letLow][idx];
+      if (base <= 0 && letLow !== "k") { es = base / 1000; ei = (base - itMicrons) / 1000; }
+      else { ei = base / 1000; es = (base + itMicrons) / 1000; }
+    } else {
+      var baseA = ISO_ECARTS_ARBRE[letLow][idx];
+      if (baseA <= 0 && letLow !== "k") { ei = -baseA / 1000; es = (-baseA + itMicrons) / 1000; }
+      else {
+        var delta7 = (itVal <= 8) ? (ISO_IT[itVal][idx] - ISO_IT[7][idx]) : 0;
+        es = (-baseA + delta7) / 1000;
+        ei = es - (itMicrons / 1000);
+      }
+    }
+
+    var cMax = nom + es;
+    var cMin = nom + ei;
+    var cMoy = (cMax + cMin) / 2;
+    var sMax = (es >= 0 ? "+" : "") + es.toFixed(3);
+    var sMin = (ei >= 0 ? "+" : "") + ei.toFixed(3);
+    document.getElementById("iso-ecarts").innerText = sMax + " / " + sMin;
+    document.getElementById("iso-moy").innerText = cMoy.toFixed(4);
+    document.getElementById("iso-minmax").innerText = "Mini : " + cMin.toFixed(3) + " mm • Maxi : " + cMax.toFixed(3) + " mm";
+  }
+
+  window.onload = function() {
+    initISO();
+    calcISO();
+    calcCoupe();
+    calcPP();
+    calcTempo();
+    calcHorn();
+    calcCM();
+    calcDil();
+    calcInterp();
+    calcMasse();
+    calcCouple();
+  };
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
+</body>
+</html>
